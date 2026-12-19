@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+_backup_ja/
+*.png
+*.png_
+*.ogg_
+*.m4a_
+*.mp4
+*.webm
+Game.exe
+nw.dll
