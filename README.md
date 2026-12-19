@@ -1,64 +1,74 @@
-# Country Life (いなか暮らし) v3.0.2 — Complete English Translation Patch (Tier 1 + Tier 2)
+# Country Life: My Naughty Summer Vacation with My Older Sister — English Patch
 
-> ## **⚠️ IMPORTANT: ALWAYS BACK UP YOUR GAME FOLDER BEFORE PATCHING!**
-> ## **✅ SUPPORTED GAME VERSION: `いなか暮らし ver3.0.2` (`RJ01650793`) ONLY**
+> ## **⚠️ IMPORTANT: ALWAYS BACK UP YOUR GAME FOLDER BEFORE INSTALLING!**
+> ## **✅ SUPPORTED VERSION: `いなか暮らし ver3.0.2` (`RJ01650793`) ONLY**
+> **🔞 Adult (18+) Game Patch** — Contains no game files or copyrighted artwork. You must own a legal copy of the game.
 
-A clean, **non-destructive full English translation patch** for *Inaka Kurashi* / *Country Life* (**いなか暮らし ver3.0.2**, `RJ01650793`, RPG Maker MZ).
+---
 
-> **No game files or copyrighted artwork are included in this repository.**
-> You must own a legal copy of the game. This patch modifies your own local game folder and also automatically creates a backup in `_backup_ja/`.
+## Game Information
+
+| Field | Details |
+|---|---|
+| **English Title** | *Inaka Gurashi Onesan to Boku no Echi na Natsu Yasumi* / *Country Life: My Naughty Summer Vacation with My Older Sister* |
+| **Original Title** | 田舎ぐらし おねえさんとボクのエッチな夏休み |
+| **Official Language** | Japanese |
+| **Developer** | Pakopan (ぱこぱん) |
+| **Release Date** | 2026-07-25 (latest) |
+| **Product ID** | [`RJ01650793`](https://www.dlsite.com/maniax/work/=/product_id/RJ01650793.html) |
+| **Patched Version** | `いなか暮らし ver3.0.2` (RPG Maker MZ) |
 
 ---
 
 ## What's Translated
 
-### Tier 1 — UI, Menus, Database & Images
-- **Window & System UI**: Title (`Country Life`), currency (`¥`), all 89 system commands/menus/messages, and 10 watched toast-notification variable names
-- **Full Database**: All 959 entries across Actors, Classes, Items, Weapons, Armors, Skills, States, Enemies, and Troops
-- **Choices & Speakers**: All 252 unique player choices (preserving `[disableIf: ...]` conditions) and 14 speaker names (6,078 occurrences)
-- **On-Screen Overlays**: `TextPicture::set` HUD overlays, notifications, and `CustomStatusWindow` age/job labels
-- **Custom Plugins & Minigames**: Skill Trees, Fishing, Bug Hunt, Farm Work, Gacha, Shop Bulk Sell, Encyclopedia (`zukan`), Gift Menu (`Present`), New Game+, Skill Usage Limits, Diary/Memories UI labels & tabs, Homework Quiz UI
-- **UI Images (43 `.png_` assets)** — decrypted locally, cleanly redrawn in English matching the game's warm brown rounded style, and re-encrypted using your own `System.json` encryption key:
-  - `Menu-*` (10 icon buttons: Guide, Items, Load, Quest, Memories, Save, Skills, Skip, Status, Index)
-  - `HUI-*` / `UI-*` (Swap, Cum, Slow, Fast, Max, Stop, Solo Action)
-  - `danmen-off` / `danmen-on` (`X-Ray OFF` / `X-Ray ON`) & `skill-today` (`Today's Arousal Skills`)
-  - Character name & intro banners (`img/pictures/name/*`, 12 images)
-  - Trait cards (`tokusei-*`, 5 images)
-  - Title logo ribbon (`COUNTRY LIFE`)
+- **Full UI & Menus** — Window title (`Country Life`), currency (`¥`), commands, save/load/options, status screens, and toast notifications
+- **Items, Skills & Database** — All 959 entries (actors, classes, items, weapons, armors, skills, states, enemies, troops)
+- **All Dialogue & Choices** — Over 10,000 story dialogue lines, all 252 unique choices (with game conditions preserved), and all character speaker names
+- **Speech Bubbles** — Event & plugin speech bubbles, automatically switched to **horizontal** English text
+- **Diary / Memories & Random Notifications** — Entry titles, descriptions, and popup messages
+- **Minigames & Plugins** — Skill Trees, Fishing, Bug Hunt, Farm Work, Gacha, Shop Bulk Sell, Index (`zukan`), Gift Menu, New Game+, Skill Usage Limits, and all **100 Homework Quiz** questions
+- **UI Images (43 assets)** — Menu buttons, scene controls, `X-Ray ON/OFF`, character name & intro banners, trait cards, and a `COUNTRY LIFE` ribbon on the title screen (redrawn locally on your own game files)
 
-### Tier 2 — Full Story, Bubbles, Diary & Quiz
-*(Dialogue/bubbles/diary/notifications translated locally on GPU via `entai2965/sugoi-v4-ja-en-ctranslate2`)*
-- **Story dialogue (`401`)**: **10,029 occurrences** (8,161 unique lines — **0 Japanese lines remaining**)
-- **Speech bubbles (`ZZZ_Fukidashi`)**: **1,342 event bubbles** + plugin message groups (1,471 unique strings), **automatically switched from vertical to horizontal text** (`mgVerticalText: "false"`)
-- **Diary / Memories (`ZZZ_DiaryAchievement`)**: 146 unique entry titles & descriptions
-- **Random notifications (`ZZZ_RandomNotifyMessage`)**: 91 unique messages
-- **Homework Quiz (`ZZZ_HomeworkQuiz.js`)**: All **100 trivia questions**
+### Not Translated Yet
+- A few **video GIFs / animations**
+- Certain **area icons**
+- Some **logos** and stylized comic/SFX bubble art
+
+---
+
+## Translation Model & Credits
+
+- **Dialogue, Speech Bubbles, Diary & Notifications:** Translated locally using **`entai2965/sugoi-v4-ja-en-ctranslate2`** (Sugoi V4 Japanese → English model via CTranslate2) with escape-code preservation.
+- **UI, Menus, Database, Choices, Minigames, Quiz & UI Labels:** Translated and edited directly for clean, readable menus.
 
 ---
 
 ## Requirements
 
-- **Python 3.10+**
-- **Pillow** (only needed for redrawing UI images):
+- **Windows** with **Python 3.10+** installed
+- **Pillow** (needed to redraw the 43 UI images in English):
   ```bash
   pip install pillow
   ```
+  *(If you want text only without image changes, run `apply_patch.py` with `--skip-images`.)*
 
 ---
 
-## How to Install
+## How to Install (Easy Steps)
 
-### Windows (One-Click)
-1. Download or clone this repository.
-2. Double-click **`apply_patch.bat`**.
-3. Drag and drop your `いなか暮らしver3.0.2` game folder (the folder containing `Game.exe`) into the window and press Enter.
+1. **Back up your game folder** (copy your entire `いなか暮らしver3.0.2` folder somewhere safe just in case).
+2. **Download the `.zip`** from the **Releases** section on this GitHub page.
+3. **Extract the `.zip`** anywhere (for example, your Desktop).
+4. **Open the extracted folder** and double-click **`apply_patch.bat`**.
+5. **Drag and drop your game folder** (`いなか暮らしver3.0.2`, the one containing `Game.exe`) into the window and press **Enter**.
+6. Wait a few seconds for it to finish, then launch **`Game.exe`** and play in English!
 
-### Command Line
+### Command Line (Optional)
 ```bash
 python apply_patch.py "/path/to/いなか暮らしver3.0.2"
 ```
-
-To skip redrawing UI images:
+To skip patching UI images:
 ```bash
 python apply_patch.py "/path/to/いなか暮らしver3.0.2" --skip-images
 ```
@@ -67,17 +77,13 @@ python apply_patch.py "/path/to/いなか暮らしver3.0.2" --skip-images
 
 ## How to Uninstall / Revert to Japanese
 
-Double-click **`restore_backup.bat`**, or run:
-```bash
-python apply_patch.py "/path/to/いなか暮らしver3.0.2" --restore
-```
+1. Double-click **`restore_backup.bat`**.
+2. Drag and drop your game folder into the window and press **Enter**.
+
+All original Japanese files are automatically restored from `_backup_ja/`.
 
 ---
 
 ## Contributing
 
-Translations live in plain JSON dictionaries under [`translations/`](translations/):
-- `system.json`, `database.json`, `speakers.json`, `choices.json`, `overlays.json`, `plugins.json`, `plugin_js.json` (Tier 1)
-- `dialogue.json`, `bubbles.json`, `diary.json`, `random_notify.json`, `quiz_qa.json` (Tier 2)
-
-Feel free to open a pull request to refine phrasing or polish any lines!
+All translations are stored in editable JSON files inside [`translations/`](translations/). If you spot typos or awkward phrasing, feel free to fork this repo and open a Pull Request!
