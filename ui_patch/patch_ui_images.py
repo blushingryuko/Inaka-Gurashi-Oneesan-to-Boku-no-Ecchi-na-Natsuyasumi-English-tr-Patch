@@ -207,6 +207,101 @@ def patch_title_logo(im: Image.Image) -> Image.Image:
     return out
 
 
+def patch_map_area_icon(im: Image.Image, label: str) -> Image.Image:
+    """Replace the bottom Japanese label on MAP-img-*.png_ diamond area icons."""
+    w, h = im.size
+    canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    pill_h = 36
+    pill_y0 = h - pill_h - 4
+    pill_y1 = h - 4
+    # Keep upper diamond art completely untouched
+    canvas.alpha_composite(im.crop((0, 0, w, pill_y0 + 10)), (0, 0))
+    draw = ImageDraw.Draw(canvas)
+    font = fit_font(draw, label, w - 22, 26, 14)
+    sw = max(2, int(font.size * 0.12)) if hasattr(font, "size") else 2
+    bbox = draw.textbbox((0, 0), label, font=font, stroke_width=sw)
+    pill_w = min(w - 6, max((bbox[2] - bbox[0]) + 24, 96))
+    px0 = (w - pill_w) // 2
+    draw.rounded_rectangle([px0, pill_y0, px0 + pill_w, pill_y1], radius=pill_h // 2,
+                           fill=BROWN_DARK, outline=(196, 128, 88, 255), width=2)
+    draw_outlined_center(draw, w // 2, (pill_y0 + pill_y1) // 2, label, font, WHITE, BROWN_DARK, sw)
+    return canvas
+
+
+def patch_shrine_button(im: Image.Image, label: str, fill_rgb: tuple) -> Image.Image:
+    """Replace kanji inside shrine circular worship buttons (Clap / Pray / Bow)."""
+    w, h = im.size
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(out)
+    draw.ellipse([4, 4, w - 4, h - 4], fill=BROWN_DARK, outline=WHITE, width=7)
+    font = fit_font(draw, label, int(w * 0.72), 62, 24)
+    draw_outlined_center(draw, w // 2, h // 2 - 2, label, font, WHITE, BROWN_DARK, 10)
+    draw_outlined_center(draw, w // 2, h // 2 - 2, label, font, fill_rgb, WHITE, 5)
+    return out
+
+
+def patch_shrine_text_img(im: Image.Image, label: str, fill_rgb: tuple, outline_rgb: tuple, max_sz: int = 120) -> Image.Image:
+    """Replace standalone transparent Japanese text banners (Success / Fail / Time Up / Title)."""
+    w, h = im.size
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(out)
+    font = fit_font(draw, label, w - 16, max_sz, 16)
+    sw_out = max(4, int(font.size * 0.16)) if hasattr(font, "size") else 5
+    sw_in = max(2, int(font.size * 0.08)) if hasattr(font, "size") else 2
+    draw_outlined_center(draw, w // 2, h // 2, label, font, WHITE, outline_rgb, sw_out)
+    draw_outlined_center(draw, w // 2, h // 2, label, font, fill_rgb, WHITE, sw_in)
+    return out
+
+
+def patch_time_bubble(im: Image.Image, label: str) -> Image.Image:
+    """Replace text inside white oval time-of-day speech bubbles (Morning!, Noon~♡, etc.)."""
+    w, h = im.size
+    out = im.copy()
+    draw = ImageDraw.Draw(out)
+    # Paint cleanly over inner white region (preserves bubble outline + tail)
+    draw.ellipse([int(w * 0.04), int(h * 0.14), int(w * 0.96), int(h * 0.78)], fill=WHITE)
+    font = fit_font(draw, label, int(w * 0.72), 68, 22)
+    draw_outlined_center(draw, w // 2, int(h * 0.46), label, font, (24, 20, 18, 255), WHITE, 1)
+    return out
+
+
+MAP_AREA_MAP = {
+    "MAP-img-bath.png_": "Bath",
+    "MAP-img-bus.png_": "Bus Stop",
+    "MAP-img-dagashi.png_": "Candy Shop",
+    "MAP-img-garden.png_": "Yard",
+    "MAP-img-hatake.png_": "Farm",
+    "MAP-img-ima.png_": "Living Rm",
+    "MAP-img-kitchen.png_": "Kitchen",
+    "MAP-img-river.png_": "River",
+    "MAP-img-shukai.png_": "Hall",
+    "MAP-img-toilet.png_": "Toilet",
+    "MAP-img-tree.png_": "Mountain",
+}
+
+SHRINE_BTN_MAP = {
+    "shrine-btn-hakushu.png_": ("Clap", (126, 198, 72, 255)),
+    "shrine-btn-prey.png_": ("Pray", (255, 118, 36, 255)),
+    "shrine-btn-rei.png_": ("Bow", (48, 168, 255, 255)),
+}
+
+SHRINE_TEXT_MAP = {
+    "shrine-fault.png_": ("Fail!", (28, 28, 28, 255), (28, 28, 28, 255), 160),
+    "shrine-out.png_": ("Time Up!", (236, 56, 56, 255), WHITE, 32),
+    "shrine-success.png_": ("Success!", (248, 126, 178, 255), (140, 52, 92, 255), 160),
+    "shrine-title.png_": ("Follow the right steps to pray!", (246, 142, 74, 255), BROWN_DARK, 46),
+}
+
+TIME_BUBBLE_MAP = {
+    "time-1-asa.png_": "Morning!",
+    "time-2-hiru.png_": "Noon~!",
+    "time-3-gogo.png_": "Afternoon!",
+    "time-4-yu.png_": "Evening!",
+    "time-5-yoi.png_": "Early Night~",
+    "time-6-yoru.png_": "Night~",
+}
+
+
 BUTTON_MAP = {
     "Menu-faq.png_": "Guide",
     "Menu-item.png_": "Items",
@@ -294,6 +389,18 @@ def patch_all_ui_images(game_dir: Path, preview_dir: Path = None) -> int:
 
     for fname, (title, desc, tc, bc) in TOKUSEI_MAP.items():
         apply(pic_dir / fname, lambda im, t=title, d=desc, tc=tc, bc=bc: patch_tokusei_card(im, t, d, tc, bc))
+
+    for fname, label in MAP_AREA_MAP.items():
+        apply(pic_dir / fname, lambda im, l=label: patch_map_area_icon(im, l))
+
+    for fname, (label, color) in SHRINE_BTN_MAP.items():
+        apply(pic_dir / "ss" / "game" / fname, lambda im, l=label, c=color: patch_shrine_button(im, l, c))
+
+    for fname, (label, fill_c, out_c, msz) in SHRINE_TEXT_MAP.items():
+        apply(pic_dir / "ss" / "game" / fname, lambda im, l=label, f=fill_c, o=out_c, m=msz: patch_shrine_text_img(im, l, f, o, m))
+
+    for fname, label in TIME_BUBBLE_MAP.items():
+        apply(pic_dir / "ss" / "sd" / fname, lambda im, l=label: patch_time_bubble(im, l))
 
     apply(game_dir / "img" / "titles2" / "いなか暮らし.png_", patch_title_logo)
     return count

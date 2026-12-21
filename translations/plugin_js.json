@@ -130,5 +130,16 @@
     ["'累計スコア： '", "'Total Score: '"],
     ["'★ NEW RECORD! ★ 最高スコア： '", "'★ NEW RECORD! ★ Best: '"],
     ["'最高スコア： '", "'Best Score: '"]
+  ],
+  "ZZZ_ShrineWorship.js": [
+    ["var GUIDE_CHAR = { '拝': '拝', '拍手': '拍', '合掌': '掌' };", "var GUIDE_CHAR = { '拝': 'Bow', '拍手': 'Clap', '合掌': 'Pray' };"],
+    ["+ '秒'", "+ 's'"],
+    ["'― 神社参拝 ―'", "'― Shrine Worship ―'"],
+    ["var word = allOk ? '成功' : '失敗';", "var word = allOk ? 'Success!' : 'Failed';"],
+    ["'タイム　'", "'Time: '"],
+    ["'ベスト　'", "'Best: '"],
+    ["'　更新!'", "' NEW!'"],
+    ["'正しい所作　'", "'Correct Steps: '"],
+    ["'クリック / 決定で閉じる'", "'Click / Confirm to close'"]
   ]
 }

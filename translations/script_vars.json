@@ -1,0 +1,25 @@
+{
+  "355_655": {
+    "$gameVariables.setValue(2, \"朝\");": "$gameVariables.setValue(2, \"Morning\");",
+    "$gameVariables.setValue(2, \"昼\");": "$gameVariables.setValue(2, \"Noon\");",
+    "$gameVariables.setValue(2, \"午後\");": "$gameVariables.setValue(2, \"Afternoon\");",
+    "$gameVariables.setValue(2, \"夕方\");": "$gameVariables.setValue(2, \"Evening\");",
+    "$gameVariables.setValue(2, \"宵の口\");": "$gameVariables.setValue(2, \"Early Night\");",
+    "$gameVariables.setValue(2, \"夜\");": "$gameVariables.setValue(2, \"Night\");",
+    "$gameVariables.setValue(2, \"深夜\");": "$gameVariables.setValue(2, \"Late Night\");",
+    "$gameVariables.setValue(110, \"おっぱい\");": "$gameVariables.setValue(110, \"Boobs\");",
+    "$gameVariables.setValue(110, \"お尻\");": "$gameVariables.setValue(110, \"Butt\");",
+    "$gameVariables.setValue(110, \"脚\");": "$gameVariables.setValue(110, \"Legs\");",
+    "$gameVariables.setValue(115, \"一緒にゲームで遊ぶ\");": "$gameVariables.setValue(115, \"Play games together\");",
+    "$gameVariables.setValue(115, \"一緒にジュースを飲む\");": "$gameVariables.setValue(115, \"Drink juice together\");",
+    "$gameVariables.setValue(115, \"一緒にマンガを読む\");": "$gameVariables.setValue(115, \"Read manga together\");",
+    "$gameVariables.setValue(115, \"掃除を手伝う\");": "$gameVariables.setValue(115, \"Help clean\");",
+    "$gameVariables.setValue(116, \"ちょっとエッチなマンガを読む\");": "$gameVariables.setValue(116, \"Read naughty manga\");",
+    "$gameVariables.setValue(116, \"ゲームで対決する\");": "$gameVariables.setValue(116, \"Play a game match\");",
+    "$gameVariables.setValue(116, \"一緒にミルクを飲む\");": "$gameVariables.setValue(116, \"Drink milk together\");",
+    "$gameVariables.setValue(116, \"見学する\");": "$gameVariables.setValue(116, \"Watch\");"
+  },
+  "111": {
+    "$gameVariables.value(2) === \"夜\"": "$gameVariables.value(2) === \"Night\""
+  }
+}

@@ -28,11 +28,11 @@
 - **Speech Bubbles** — Event & plugin speech bubbles, automatically switched to **horizontal** English text
 - **Diary / Memories & Random Notifications** — Entry titles, descriptions, and popup messages
 - **Minigames & Plugins** — Skill Trees, Fishing, Bug Hunt, Farm Work, Gacha, Shop Bulk Sell, Index (`zukan`), Gift Menu, New Game+, Skill Usage Limits, and all **100 Homework Quiz** questions
-- **UI Images (43 assets)** — Menu buttons, scene controls, `X-Ray ON/OFF`, character name & intro banners, trait cards, and a `COUNTRY LIFE` ribbon on the title screen (redrawn locally on your own game files)
+- **UI Images (67 assets)** — Menu buttons, scene controls, `X-Ray ON/OFF`, character name & intro banners, trait cards, all **11 map area icons** (`Bath`, `Toilet`, `Living Rm`, `Kitchen`, `Hall`, `Candy Shop`, etc.), all **7 Shrine Worship images** (`Clap`, `Pray`, `Bow`, `Success!`, `Fail!`, `Time Up!`, title), **6 time-of-day speech bubbles**, and a `COUNTRY LIFE` ribbon on the title screen (redrawn locally on your own game files)
 
 ### Not Translated Yet
-- A few **video GIFs / animations**
-- Certain **area icons**
+- **Tutorial screenshot guides** (`ss/game/ss-hatake-*`, `ss-fish-*`, `ss-bug-*`, `ss-hw-*` — full-screen captures of the original Japanese minigame UI; the actual live minigames are translated!)
+- A few **video GIFs / animations** and Farm Work card art text
 - Some **logos** and stylized comic/SFX bubble art
 
 ---

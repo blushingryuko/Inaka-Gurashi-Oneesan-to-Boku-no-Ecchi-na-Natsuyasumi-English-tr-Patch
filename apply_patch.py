@@ -159,6 +159,9 @@ def apply_patch(game_dir: Path, skip_images: bool = False):
     diary_t = load_json(TRANS_DIR / "diary.json") if (TRANS_DIR / "diary.json").exists() else {}
     random_notify_t = load_json(TRANS_DIR / "random_notify.json") if (TRANS_DIR / "random_notify.json").exists() else {}
     quiz_qa_t = load_json(TRANS_DIR / "quiz_qa.json") if (TRANS_DIR / "quiz_qa.json").exists() else []
+    script_vars_t = load_json(TRANS_DIR / "script_vars.json") if (TRANS_DIR / "script_vars.json").exists() else {}
+    sv_355 = script_vars_t.get("355_655", {})
+    sv_111 = script_vars_t.get("111", {})
 
     stats = {}
 
@@ -227,14 +230,14 @@ def apply_patch(game_dir: Path, skip_images: bool = False):
         save_json(game_dir / rel, arr, compact=True)
     stats["Database entries"] = db_changed
 
-    # 4. Events (CommonEvents + Map001..Map020): speakers, choices, overlays, dialogue, event bubbles
-    ev_speakers = ev_choices = ev_overlays = ev_dialogue = ev_bubbles = 0
+    # 4. Events (CommonEvents + Map001..Map020): speakers, choices, overlays, dialogue, event bubbles, script vars
+    ev_speakers = ev_choices = ev_overlays = ev_dialogue = ev_bubbles = ev_script_vars = 0
     tp_map = overlays_t.get("TextPicture::set", {})
     nm_map = overlays_t.get("TorigoyaMZ_NotifyMessage::notify", {})
     cs_map = overlays_t.get("ZZZ_CustomStatusWindow::ShowStatus", {})
 
     def patch_cmd_list(cmds):
-        nonlocal ev_speakers, ev_choices, ev_overlays, ev_dialogue, ev_bubbles
+        nonlocal ev_speakers, ev_choices, ev_overlays, ev_dialogue, ev_bubbles, ev_script_vars
         for cmd in cmds:
             code = cmd.get("code")
             params = cmd.get("parameters", [])
@@ -244,6 +247,12 @@ def apply_patch(game_dir: Path, skip_images: bool = False):
             elif code == 401 and params and isinstance(params[0], str) and params[0] in dialogue_t:
                 params[0] = dialogue_t[params[0]]
                 ev_dialogue += 1
+            elif code in (355, 655) and params and isinstance(params[0], str) and params[0] in sv_355:
+                params[0] = sv_355[params[0]]
+                ev_script_vars += 1
+            elif code == 111 and len(params) >= 2 and params[0] == 12 and isinstance(params[1], str) and params[1] in sv_111:
+                params[1] = sv_111[params[1]]
+                ev_script_vars += 1
             elif code == 102 and params and isinstance(params[0], list):
                 for i, ch in enumerate(params[0]):
                     new_ch, ok = translate_choice(ch, choices_t)
@@ -299,6 +308,7 @@ def apply_patch(game_dir: Path, skip_images: bool = False):
     stats["Overlays"] = ev_overlays
     stats["Dialogue (401)"] = ev_dialogue
     stats["Event bubbles"] = ev_bubbles
+    stats["Script vars / conds"] = ev_script_vars
 
     # 5. js/plugins.js
     pjs_rel = Path("js") / "plugins.js"
@@ -395,7 +405,11 @@ def apply_patch(game_dir: Path, skip_images: bool = False):
             from patch_ui_images import (
                 BUTTON_MAP,
                 INTRO_MAP,
+                MAP_AREA_MAP,
                 NAME_MAP,
+                SHRINE_BTN_MAP,
+                SHRINE_TEXT_MAP,
+                TIME_BUBBLE_MAP,
                 TOKUSEI_MAP,
                 patch_all_ui_images,
             )
@@ -407,6 +421,10 @@ def apply_patch(game_dir: Path, skip_images: bool = False):
                 + [Path("img/pictures/name") / f for f in NAME_MAP]
                 + [Path("img/pictures/name") / f for f in INTRO_MAP]
                 + [Path("img/pictures") / f for f in TOKUSEI_MAP]
+                + [Path("img/pictures") / f for f in MAP_AREA_MAP]
+                + [Path("img/pictures/ss/game") / f for f in SHRINE_BTN_MAP]
+                + [Path("img/pictures/ss/game") / f for f in SHRINE_TEXT_MAP]
+                + [Path("img/pictures/ss/sd") / f for f in TIME_BUBBLE_MAP]
                 + [Path("img/titles2/いなか暮らし.png_")]
             )
             for rel in img_rels:
